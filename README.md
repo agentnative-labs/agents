@@ -29,7 +29,7 @@ My working agent definitions, global instructions and skills for [agent-cli](htt
 | [i-have-adhd](skills/i-have-adhd/SKILL.md) | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
 | [adhd-brief](skills/adhd-brief/SKILL.md) | condensed from i-have-adhd |
 | [antialgorithm](skills/antialgorithm/SKILL.md) | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) |
-| [coding-rules](skills/coding-rules/SKILL.md), [project-kickoff](skills/project-kickoff/SKILL.md), [repo-understand](skills/repo-understand/SKILL.md) | my own, under the root [LICENSE](LICENSE) |
+| [coding-rules](skills/coding-rules/SKILL.md), [project-kickoff](skills/project-kickoff/SKILL.md), [repo-understand](skills/repo-understand/SKILL.md), [codex-image](skills/codex-image/SKILL.md) | my own, under the root [LICENSE](LICENSE) |
 
 The architect preloads `adhd-brief`, which shapes its answers for a reader with ADHD. Remove it from [architect.md](agents/architect.md) if you don't want that.
 
