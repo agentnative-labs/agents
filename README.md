@@ -29,11 +29,11 @@ My working agent definitions, global instructions and skills for [agent-cli](htt
 | [i-have-adhd](skills/i-have-adhd/SKILL.md) | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
 | [adhd-brief](skills/adhd-brief/SKILL.md) | condensed from i-have-adhd |
 | [antialgorithm](skills/antialgorithm/SKILL.md) | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) |
-| [coding-rules](skills/coding-rules/SKILL.md), [project-kickoff](skills/project-kickoff/SKILL.md), [repo-understand](skills/repo-understand/SKILL.md), [codex-image](skills/codex-image/SKILL.md) | my own, under the root [LICENSE](LICENSE) |
+| [coding-rules](skills/coding-rules/SKILL.md), [project-kickoff](skills/project-kickoff/SKILL.md), [repo-understand](skills/repo-understand/SKILL.md), [codex-image](skills/codex-image/SKILL.md), [reimagine](skills/reimagine/SKILL.md) | my own, under the root [LICENSE](LICENSE) |
 
 The architect preloads `adhd-brief`, which shapes its answers for a reader with ADHD. Remove it from [architect.md](agents/architect.md) if you don't want that.
 
-[AGENTS.md](AGENTS.md) holds the user-level instructions agent-cli adds to agents unless they set `instructions: false`. They are personal preferences, so edit them. They expect `rg`, `fd` and `curl` to be installed. The researcher's `webfetch` tool renders JavaScript-built pages only when a headless browser is installed, and `agent-cli doctor` shows whether one is found.
+[AGENTS.md](AGENTS.md) holds the user-level instructions agent-cli adds to agents unless they set `instructions: false`. They are personal preferences, so edit them. They expect `rg`, `fd` and `curl` to be installed. Among other things, they tell agents not to start browsers, apps, simulators or UI tests unless asked. The researcher's `webfetch` tool renders JavaScript-built pages only when a headless browser is installed, and `agent-cli doctor` shows whether one is found.
 
 ### Git rules
 
