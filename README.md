@@ -45,6 +45,13 @@ The architect holds the conversation and never changes a file itself. It sends r
 
 ## Install
 
+Requirements: [agent-cli](https://github.com/agentnative-labs/agent-cli#readme) and [agent-guard](https://github.com/agentnative-labs/agent-guard#readme) must be installed, on macOS with the commands below and on other platforms as each README describes.
+
+```sh
+brew install --cask agentnative-labs/tap/agent-cli
+brew install --cask agentnative-labs/tap/agent-guard
+```
+
 `~/.agents` must not exist when you link it, or `ln -s` creates the link inside that directory. If you have one, move it away first and merge what you need afterwards:
 
 ```sh
