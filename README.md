@@ -1,6 +1,6 @@
 # agents
 
-My working agent definitions, global instructions and skills for [agent-cli](https://github.com/agentnative-labs/agent-cli), with shell commands checked by [agent-guard](https://github.com/agentnative-labs/agent-guard). Use it as a starting point: copy it and change it. It is published as is.
+My working agent definitions, global instructions and skills for [agent-cli](https://github.com/agentnative-labs/agent-cli), with shell commands checked by [agent-guard](https://github.com/agentnative-labs/agent-guard). The skills and AGENTS.md can also be used in [Claude Code, Codex CLI and OpenCode](#other-harnesses). Use it as a starting point: copy it and change it. It is published as is.
 
 ## What is here
 
@@ -120,6 +120,40 @@ agents:
 ## Check
 
 `agent-cli agents` lists the loaded agents, skills and load warnings. `agent-cli doctor` checks the config, keys and the guard.
+
+## Other harnesses
+
+The skills and AGENTS.md are plain Markdown and can be used in Claude Code, Codex CLI and OpenCode. For these you need only the clone linked as `~/.agents`; agent-cli and agent-guard are not required. The files in `agents/` are agent-cli definitions (its tool names, role aliases such as `primary` and `worker`, and the `agent(...)` delegation list) and do not load in other harnesses, though you can reuse their Markdown bodies as prompts.
+
+| Harness | Skills | AGENTS.md | Agent files |
+|---|---|---|---|
+| Codex CLI | Read from `~/.agents/skills`, so linking the clone as `~/.agents` is enough | Read from `~/.codex/AGENTS.md`: link it | No: Codex agents are TOML files in `~/.codex/agents/` |
+| OpenCode | Read from `~/.agents/skills` as well as `~/.config/opencode/skills` | Read from `~/.config/opencode/AGENTS.md`: link it | No: OpenCode agents are Markdown with different keys (`mode`, `permissions`) and `model` given as `provider/model`, in `~/.config/opencode/agents/` |
+| Claude Code | Read from `~/.claude/skills`: link each skill directory there | No user-level AGENTS.md. `~/.claude/CLAUDE.md` can import this one with `@~/.agents/AGENTS.md` | No: its subagents in `~/.claude/agents/` use other tool names (`Read`, `Bash`, `Edit`) and model names |
+
+Run the lines for the harnesses you use. Each `ln -s` needs its target (the second path) not to exist yet.
+
+```sh
+mkdir -p ~/.codex ~/.config/opencode ~/.claude/skills
+# Codex CLI
+ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md
+# OpenCode
+ln -s ~/.agents/AGENTS.md ~/.config/opencode/AGENTS.md
+# Claude Code
+for d in ~/.agents/skills/*/; do
+  n=$(basename "$d"); [ -e ~/.claude/skills/"$n" ] || ln -s "${d%/}" ~/.claude/skills/"$n"
+done
+grep -qxF '@~/.agents/AGENTS.md' ~/.claude/CLAUDE.md 2>/dev/null || printf '\n@~/.agents/AGENTS.md\n' >> ~/.claude/CLAUDE.md
+```
+
+A skill named like one a harness ships (this repository's `code-review` in Claude Code, for example) replaces it there; skip or rename the ones you do not want.
+
+- AGENTS.md is written for agent-cli's tools. Its "Execution rules" say to read files with `read`, change them with `write` and `edit`, and keep `cat`, redirection and heredocs out of the shell for that work. In a harness with other tool names, or one that reads files through the shell, edit that block before linking the file (to keep both versions, copy the file and edit the copy).
+- `coding-rules`, `adhd-brief` and `i-have-adhd` set `disable-model-invocation: true`. In agent-cli they stay out of the catalog but can still be preloaded by an agent or sent with `/skill:NAME`. Other harnesses may treat the key differently or ignore it.
+- The `reimagine` skill suggests separate delegated tasks for its prototypes, and the `codex-image` skill needs the Codex CLI.
+- agent-guard also has hooks for Claude Code and Codex CLI (see its [supported harnesses](https://github.com/agentnative-labs/agent-guard#supported-harnesses)). The [guard roles](#guard-roles) example is keyed by this repository's agent names, which do not exist there, so sessions get `default_role` unless you map your own agent names. Codex CLI has one role for every session on the machine.
+
+I use these with agent-cli only; the paths above come from each tool's documentation and I have not tested them there.
 
 ## Credits and licenses
 
