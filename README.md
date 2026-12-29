@@ -111,6 +111,7 @@ agents:
   explorer: readonly
   reviewer: readonly
   goldfish: readonly
+  product-analyst: readonly
   researcher: researcher
   implementer: writer
 ```
