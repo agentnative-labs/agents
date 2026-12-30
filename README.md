@@ -112,6 +112,7 @@ agents:
   reviewer: readonly
   goldfish: readonly
   product-analyst: readonly
+  verifier: readonly
   researcher: researcher
   implementer: writer
 ```
